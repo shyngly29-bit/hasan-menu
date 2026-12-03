@@ -11,19 +11,20 @@ type S = ReturnType<typeof useStore>
 
 /** Текст заказа для WhatsApp */
 export function buildOrderText({ lines, total, table, lang, t }: S) {
-  const rows = lines.map((l) => {
-    const ex = l.extras.length ? ` (+ ${l.extras.map((e) => EXTRAS[e]?.name[lang]).join(', ')})` : ''
-    return `• ${l.dish.name[lang]}${ex} × ${l.qty} = ${formatPrice(l.sum)}`
+  const rows = lines.map((l, i) => {
+    const ex = l.extras.length ? `\n    + ${l.extras.map((e) => EXTRAS[e]?.name[lang]).join(', ')}` : ''
+    return `${i + 1}. *${l.dish.name[lang]}* × ${l.qty} — ${formatPrice(l.sum)}${ex}`
   })
+  const count = lines.reduce((s, l) => s + l.qty, 0)
   return [
-    `${CONFIG.name}`,
+    `*${CONFIG.name}*`,
     t('hello'),
-    table ? `${t('table')}: ${table}` : '',
+    table ? `*${t('table')}: ${table}*` : '',
     '',
     ...rows,
     '',
-    `${t('total')}: ${formatPrice(total)}`,
-  ].filter((r, i, a) => r !== '' || a[i - 1] !== '').join('\n')
+    `${t('total')} (${count} ${t('pcs')}): *${formatPrice(total)}*`,
+  ].filter((r, i, a) => r !== '' || (i > 0 && a[i - 1] !== '')).join('\n')
 }
 
 /** Экран «показать кассиру»: крупный, читаемый с расстояния список заказа */

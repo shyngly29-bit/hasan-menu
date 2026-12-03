@@ -51,16 +51,16 @@ const img = (f: string) => `img/${f}.webp`
 const same = (s: string): L10n => ({ ru: s, kz: s })
 
 const doner = (id: string, name: string, price: number): Dish => ({
-  id, category: 'doner', name: same(name), price, image: img('doner'), extras: ['cheese'],
+  id, category: 'doner', name: same(name), price, image: img(`d-${id}`), extras: ['cheese'],
 })
-const burger = (id: string, name: string, price: number, photo: string): Dish => ({
+const burger = (id: string, name: string, price: number, photo = `d-${id}`): Dish => ({
   id, category: 'burgers', name: same(name), price, image: img(photo), extras: ['cheese'],
 })
 const pizza = (id: string, name: string, price: number, ru: string, kz: string): Dish => ({
-  id, category: 'pizza', name: same(name), price, image: img('pizza'), description: { ru, kz },
+  id, category: 'pizza', name: same(name), price, image: img(`d-${id}`), description: { ru, kz },
 })
 const roll = (id: string, name: string, price: number): Dish => ({
-  id, category: 'sushi', name: same(name), price, image: img('sushi'),
+  id, category: 'sushi', name: same(name), price, image: img(`d-${id}`),
 })
 
 export const DISHES: Dish[] = [
@@ -74,9 +74,9 @@ export const DISHES: Dish[] = [
   doner('doner-mega', 'Мега донер', 2350),
 
   // БУРГЕРЫ
-  burger('burger-chicken', 'Бургер куриный', 1600, 'burger-poster'),
+  burger('burger-chicken', 'Бургер куриный', 1600),
   burger('burger-beef', 'Бургер говяжий', 1800, 'burger'),
-  burger('burger-chicken-2', 'Чикен бургер', 1700, 'burger-poster'),
+  burger('burger-chicken-2', 'Чикен бургер', 1700),
   burger('burger-cheese', 'Сырный бургер', 3800, 'cheeseburger'),
 
   // ПИЦЦА
@@ -117,9 +117,9 @@ export const DISHES: Dish[] = [
 
   // ЧИКЕН
   { id: 'chicken-7', category: 'chicken', name: { ru: 'Чикен 7 шт', kz: 'Чикен 7 дана' },
-    portion: { ru: '7 шт', kz: '7 дана' }, price: 1800, image: img('chicken') },
+    portion: { ru: '7 шт', kz: '7 дана' }, price: 1800, image: img('d-chicken-7') },
   { id: 'chicken-14', category: 'chicken', name: { ru: 'Чикен 14 шт', kz: 'Чикен 14 дана' },
-    portion: { ru: '14 шт', kz: '14 дана' }, price: 3200, image: img('chicken') },
+    portion: { ru: '14 шт', kz: '14 дана' }, price: 3200, image: img('d-chicken-14') },
 ]
 
 /** Блюда для орбитальной карусели на главном экране (по одному на каждое фото). */

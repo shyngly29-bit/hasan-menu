@@ -15,10 +15,8 @@ export default function Cart() {
   const [summary, setSummary] = useState(false)
   const close = () => setCartOpen(false)
 
-  const sendWa = () => {
-    const text = buildOrderText(store)
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
-  }
+  // Ссылка wa.me открывает чат с номером кафе и уже вписанным текстом заказа
+  const waHref = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildOrderText(store))}`
 
   return (
     <>
@@ -89,17 +87,20 @@ export default function Cart() {
               <span className="text-[28px] font-black tabular-nums">{formatPrice(total)}</span>
             </div>
             <div className="mt-3 flex flex-col gap-2">
+              {CONFIG.whatsapp && (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-6 font-bold text-white shadow-[0_10px_24px_-10px_rgb(31_168_85/0.9)] transition active:scale-[0.96] hover:bg-[#178a45]"
+                >
+                  <MessageCircle className="size-5" /> {t('sendWa')}
+                </a>
+              )}
               <Button size="lg" variant="dark" onClick={() => setSummary(true)}>
                 <ReceiptText className="size-5" /> {t('showCashier')}
               </Button>
-              {CONFIG.whatsapp && (
-                <>
-                  <Button size="lg" onClick={sendWa} className="bg-[#1FA855] shadow-none hover:bg-[#178a45]">
-                    <MessageCircle className="size-5" /> {t('sendWa')}
-                  </Button>
-                  <p className="text-center text-xs text-muted">{t('waNote')}</p>
-                </>
-              )}
+              {CONFIG.whatsapp && <p className="text-center text-xs text-muted">{t('waNote')}</p>}
             </div>
           </div>
         )}
