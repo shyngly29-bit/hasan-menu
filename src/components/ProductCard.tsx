@@ -1,0 +1,76 @@
+import { useRef } from 'react'
+import { Plus } from 'lucide-react'
+import type { Dish } from '../data/menu'
+import { useStore } from '../lib/store'
+import { flyToCart } from '../lib/flyToCart'
+import { asset, formatPrice } from '../lib/utils'
+import QtyStepper from './QtyStepper'
+
+export default function ProductCard({ dish }: { dish: Dish }) {
+  const { lang, t, add, qtyOf, lines, setQty, setOpenDish } = useStore()
+  const imgRef = useRef<HTMLImageElement>(null)
+  const qty = qtyOf(dish.id)
+
+  const plus = () => {
+    add(dish.id)
+    flyToCart(imgRef.current, asset(dish.image))
+  }
+  // «−» уменьшает последнюю добавленную позицию этого блюда
+  const change = (v: number) => {
+    if (v > qty) return plus()
+    const last = [...lines].reverse().find((l) => l.dishId === dish.id)
+    if (last) setQty(last.key, last.qty - 1)
+  }
+
+  return (
+    <article className="group relative flex items-stretch gap-3.5 rounded-[22px] bg-white p-2.5 pr-3 shadow-soft ring-1 ring-black/[0.04] transition-shadow hover:shadow-lift">
+      <button
+        type="button"
+        onClick={() => setOpenDish(dish)}
+        className="absolute inset-0 z-0 rounded-[22px]"
+        aria-label={dish.name[lang]}
+      />
+      <div className="relative size-[92px] shrink-0 overflow-hidden rounded-2xl bg-cream min-[400px]:size-[104px]">
+        <img
+          ref={imgRef}
+          src={asset(dish.image)}
+          alt=""
+          width={104}
+          height={104}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        {qty > 0 && (
+          <span className="absolute left-1.5 top-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-brand px-1.5 text-xs font-extrabold text-white shadow">
+            {qty}
+          </span>
+        )}
+      </div>
+      <div className="pointer-events-none relative z-10 flex min-w-0 flex-1 flex-col py-1">
+        <h3 className="text-[15px] leading-tight font-extrabold text-ink min-[400px]:text-base">{dish.name[lang]}</h3>
+        {dish.description && (
+          <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted">{dish.description[lang]}</p>
+        )}
+        {dish.portion && <p className="mt-1 text-xs font-semibold text-muted">{dish.portion[lang]}</p>}
+        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
+          <span className="text-lg font-black whitespace-nowrap text-brand tabular-nums">{formatPrice(dish.price)}</span>
+          <div className="pointer-events-auto">
+            {qty > 0 ? (
+              <QtyStepper value={qty} onChange={change} />
+            ) : (
+              <button
+                type="button"
+                onClick={plus}
+                aria-label={`${t('add')}: ${dish.name[lang]}`}
+                className="grid size-11 place-items-center rounded-full bg-brand text-white shadow-[0_8px_18px_-8px_rgb(214_31_38/0.9)] transition active:scale-90 hover:bg-brand-dark"
+              >
+                <Plus className="size-5" strokeWidth={3} />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}

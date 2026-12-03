@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Фирменная палитра Hasan Family Cafe: красный, золото, тёмный фон, кремовые карточки */
+@theme {
+  --color-brand: #d61f26;
+  --color-brand-dark: #a8141a;
+  --color-gold: #ffc52e;
+  --color-ink: #1e1713;
+  --color-night: #17110e;
+  --color-cream: #fff6ea;
+  --color-muted: #82786f;
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow-soft: 0 10px 30px -12px rgb(30 23 19 / 0.25);
+  --shadow-lift: 0 24px 50px -20px rgb(30 23 19 / 0.45);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 76px;
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+img { user-select: none; -webkit-user-drag: none; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+
+.hero-bg {
+  background:
+    radial-gradient(120% 70% at 50% 110%, color-mix(in srgb, var(--accent, #d61f26) 50%, transparent) 0%, transparent 62%),
+    radial-gradient(60% 45% at 85% 5%, rgb(255 197 46 / 0.12), transparent 70%),
+    var(--color-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
