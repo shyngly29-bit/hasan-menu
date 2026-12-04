@@ -6,14 +6,15 @@ import { CONFIG } from '../data/config'
 import { useStore } from '../lib/store'
 import { asset, formatPrice } from '../lib/utils'
 import { Button } from './ui/button'
+import { bi } from '../lib/i18n'
 
 type S = ReturnType<typeof useStore>
 
 /** Текст заказа для WhatsApp */
-export function buildOrderText({ lines, total, table, lang, t }: S) {
+export function buildOrderText({ lines, total, table, t }: S) {
   const rows = lines.map((l, i) => {
-    const ex = l.extras.length ? `\n    + ${l.extras.map((e) => EXTRAS[e]?.name[lang]).join(', ')}` : ''
-    return `${i + 1}. *${l.dish.name[lang]}* × ${l.qty} — ${formatPrice(l.sum)}${ex}`
+    const ex = l.extras.length ? `\n    + ${l.extras.map((e) => bi(EXTRAS[e]?.name)).join(', ')}` : ''
+    return `${i + 1}. *${bi(l.dish.name)}* × ${l.qty} — ${formatPrice(l.sum)}${ex}`
   })
   const count = lines.reduce((s, l) => s + l.qty, 0)
   return [
@@ -30,7 +31,7 @@ export function buildOrderText({ lines, total, table, lang, t }: S) {
 
 /** Экран «показать кассиру»: крупный, читаемый с расстояния список заказа */
 export default function OrderSummary({ onClose }: { onClose: () => void }) {
-  const { lines, total, table, lang, t } = useStore()
+  const { lines, total, table, t } = useStore()
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -62,9 +63,9 @@ export default function OrderSummary({ onClose }: { onClose: () => void }) {
                 {l.qty}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xl leading-tight font-extrabold">{l.dish.name[lang]}</p>
+                <p className="text-xl leading-tight font-extrabold">{bi(l.dish.name)}</p>
                 {l.extras.length > 0 && (
-                  <p className="text-base font-bold text-brand">+ {l.extras.map((e) => EXTRAS[e]?.name[lang]).join(', ')}</p>
+                  <p className="text-base font-bold text-brand">+ {l.extras.map((e) => bi(EXTRAS[e]?.name)).join(', ')}</p>
                 )}
               </div>
               <span className="pt-1 text-lg font-extrabold whitespace-nowrap tabular-nums">{formatPrice(l.sum)}</span>

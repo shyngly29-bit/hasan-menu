@@ -3,6 +3,7 @@ import { GalleryHorizontal, LayoutList, Search } from 'lucide-react'
 import { CATEGORIES } from '../data/menu'
 import { useStore } from '../lib/store'
 import { cn } from '../lib/utils'
+import { bi } from '../lib/i18n'
 
 interface Props {
   active: string
@@ -12,7 +13,7 @@ interface Props {
 }
 
 export default function CategoryNavigation({ active, onSelect, view, onView }: Props) {
-  const { lang, t, setSearchOpen } = useStore()
+  const { t, setSearchOpen } = useStore()
   const scroller = useRef<HTMLDivElement>(null)
 
   // Держим активную категорию в зоне видимости панели
@@ -38,7 +39,7 @@ export default function CategoryNavigation({ active, onSelect, view, onView }: P
                 active === c.id ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-black/[0.07] hover:bg-white/60',
               )}
             >
-              {c.name[lang]}
+              {bi(c.name)}
             </button>
           ))}
         </div>

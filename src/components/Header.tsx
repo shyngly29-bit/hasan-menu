@@ -1,7 +1,6 @@
 import { Search } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { asset } from '../lib/utils'
-import LanguageSwitcher from './LanguageSwitcher'
 import { Button } from './ui/button'
 
 export default function Header() {
@@ -17,7 +16,6 @@ export default function Header() {
             {t('table')} {table}
           </span>
         )}
-        <LanguageSwitcher />
         <Button variant="glass" size="icon" aria-label={t('search')} onClick={() => setSearchOpen(true)}>
           <Search className="size-5" />
         </Button>

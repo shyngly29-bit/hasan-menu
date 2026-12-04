@@ -6,6 +6,7 @@ import { useStore } from '../lib/store'
 import { flyToCart } from '../lib/flyToCart'
 import { asset, cn, formatPrice, prefersReducedMotion } from '../lib/utils'
 import { Button } from './ui/button'
+import { bi } from '../lib/i18n'
 
 interface Props {
   dishes: Dish[]
@@ -21,7 +22,7 @@ interface Props {
  * Переключение — горизонтальный свайп или кнопки; вертикальная прокрутка страницы не перехватывается.
  */
 export default function DishOrbitCarousel({ dishes, variant = 'hero', footer }: Props) {
-  const { lang, t, add, setOpenDish } = useStore()
+  const { t, add, setOpenDish } = useStore()
   const [index, setIndex] = useState(0)
   const rootRef = useRef<HTMLElement>(null)
   const slideRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -133,7 +134,7 @@ export default function DishOrbitCarousel({ dishes, variant = 'hero', footer }: 
     <section
       ref={rootRef}
       aria-roledescription="carousel"
-      aria-label={hero ? 'Hasan Family Cafe' : cat.name[lang]}
+      aria-label={hero ? 'Hasan Family Cafe' : bi(cat.name)}
       onKeyDown={onKey}
       className={cn('hero-bg relative isolate overflow-hidden text-white', hero ? '' : 'rounded-[28px] shadow-lift')}
     >
@@ -163,7 +164,7 @@ export default function DishOrbitCarousel({ dishes, variant = 'hero', footer }: 
               type="button"
               tabIndex={i === index ? 0 : -1}
               onClick={() => setOpenDish(d)}
-              aria-label={d.name[lang]}
+              aria-label={bi(d.name)}
               className={cn('relative rounded-full p-1.5', plate)}
               style={{ background: 'conic-gradient(from 210deg, var(--color-gold), var(--accent), #fff3, var(--color-gold))' }}
             >
@@ -197,16 +198,16 @@ export default function DishOrbitCarousel({ dishes, variant = 'hero', footer }: 
       <div className="relative mx-auto max-w-xl px-5 pb-5 text-center" aria-live="polite">
         <div ref={metaRef} className="flex flex-col items-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
-            {cat.name[lang]}
-            {dish.portion && <span className="text-white/70">· {dish.portion[lang]}</span>}
+            {bi(cat.name)}
+            {dish.portion && <span className="text-white/70">· {bi(dish.portion)}</span>}
           </span>
         </div>
         <h2
           ref={titleRef}
-          key={dish.id + lang}
-          className="mt-2.5 overflow-hidden text-[26px] leading-[1.1] font-black tracking-tight text-balance min-[400px]:text-3xl md:text-4xl"
+          key={dish.id}
+          className="mt-2.5 overflow-hidden text-[22px] leading-[1.15] font-black tracking-tight text-balance min-[400px]:text-[26px] md:text-4xl"
         >
-          {dish.name[lang].split(' ').map((w, wi, arr) => (
+          {bi(dish.name).split(' ').map((w, wi, arr) => (
             <span key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-0.5 align-bottom">
               {[...w].map((c, ci) => (
                 <span key={ci} data-ch className="inline-block">{c}</span>
@@ -216,9 +217,9 @@ export default function DishOrbitCarousel({ dishes, variant = 'hero', footer }: 
           ))}
         </h2>
         {dish.description && (
-          <p className="mx-auto mt-1.5 line-clamp-2 max-w-sm text-[13px] leading-snug text-white/65">{dish.description[lang]}</p>
+          <p className="mx-auto mt-1.5 line-clamp-3 max-w-sm text-[13px] leading-snug text-white/65">{bi(dish.description)}</p>
         )}
-        <div className="mt-4 flex items-center justify-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
           <span className="text-2xl font-black text-gold tabular-nums">{formatPrice(dish.price)}</span>
           <Button size="md" onClick={handleAdd} className="pl-4">
             <Plus className="size-5" strokeWidth={3} /> {t('toCart')}
@@ -232,7 +233,7 @@ export default function DishOrbitCarousel({ dishes, variant = 'hero', footer }: 
                 key={d.id}
                 role="tab"
                 aria-selected={i === index}
-                aria-label={d.name[lang]}
+                aria-label={bi(d.name)}
                 onClick={() => goTo(i)}
                 className="grid h-6 place-items-center px-0.5"
               >

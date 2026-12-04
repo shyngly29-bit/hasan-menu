@@ -4,11 +4,12 @@ import { Search, X } from 'lucide-react'
 import { DISHES, categoryById } from '../data/menu'
 import { useStore } from '../lib/store'
 import ProductCard from './ProductCard'
+import { bi } from '../lib/i18n'
 
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е').trim()
 
 export default function SearchOverlay() {
-  const { searchOpen, setSearchOpen, t, lang } = useStore()
+  const { searchOpen, setSearchOpen, t } = useStore()
   const [q, setQ] = useState('')
   const input = useRef<HTMLInputElement>(null)
 
@@ -76,10 +77,10 @@ export default function SearchOverlay() {
             {Array.from(new Set(DISHES.map((d) => d.category))).map((c) => (
               <button
                 key={c}
-                onClick={() => setQ(categoryById(c).name[lang])}
+                onClick={() => setQ(categoryById(c).name.kz)}
                 className="h-10 rounded-full bg-white px-4 text-sm font-bold ring-1 ring-black/5"
               >
-                {categoryById(c).name[lang]}
+                {bi(categoryById(c).name)}
               </button>
             ))}
           </div>

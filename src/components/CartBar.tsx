@@ -25,8 +25,8 @@ export default function CartBar() {
             </span>
           )}
         </span>
-        <span className="font-extrabold">{empty ? t('emptyCart') : t('cart')}</span>
-        {!empty && <span className="ml-auto text-lg font-black tabular-nums">{formatPrice(total)}</span>}
+        <span className="min-w-0 truncate text-sm font-extrabold min-[380px]:text-[15px]">{empty ? t('emptyCart') : t('cart')}</span>
+        {!empty && <span className="ml-auto text-lg font-black whitespace-nowrap tabular-nums">{formatPrice(total)}</span>}
       </button>
     </div>
   )

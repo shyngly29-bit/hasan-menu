@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES, DISHES } from '../data/menu'
-import { useStore } from '../lib/store'
 import { storage } from '../lib/utils'
 import CategoryNavigation from './CategoryNavigation'
 import DishOrbitCarousel from './DishOrbitCarousel'
 import MenuGrid from './MenuGrid'
+import { bi } from '../lib/i18n'
 
 type View = 'grid' | 'carousel'
 
 export default function MenuSection() {
-  const { lang } = useStore()
   const [active, setActive] = useState(CATEGORIES[0].id)
   const [view, setView] = useState<View>(() => storage.get<View>('hasan-view', 'grid'))
   const lockSpy = useRef(0)
@@ -62,7 +61,7 @@ export default function MenuSection() {
           <section key={cat.id} id={`cat-${cat.id}`} aria-labelledby={`h-${cat.id}`} className="mb-8 scroll-mt-[72px]">
             <div className="mb-3 flex items-baseline justify-between gap-3 px-1">
               <h2 id={`h-${cat.id}`} className="text-[26px] font-black tracking-tight text-ink">
-                {cat.name[lang]}
+                {bi(cat.name)}
               </h2>
               <span className="text-sm font-bold text-muted tabular-nums">{dishes.length}</span>
             </div>

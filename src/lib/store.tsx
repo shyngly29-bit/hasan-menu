@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { DISHES, EXTRAS, type Dish, type Lang } from '../data/menu'
+import { DISHES, EXTRAS, type Dish } from '../data/menu'
 import { translate, type TKey } from './i18n'
 import { storage } from './utils'
 
@@ -17,8 +17,6 @@ export interface ResolvedLine extends CartLine {
 }
 
 interface Store {
-  lang: Lang
-  setLang: (l: Lang) => void
   t: (k: TKey) => string
   table: string | null
   lines: ResolvedLine[]
@@ -39,7 +37,6 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null)
 const CART_KEY = 'hasan-cart-v1'
-const LANG_KEY = 'hasan-lang'
 
 const lineKey = (dishId: string, extras: string[]) => [dishId, ...[...extras].sort()].join('|')
 
@@ -53,10 +50,6 @@ function readTable(): string | null {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const v = storage.get<Lang>(LANG_KEY, 'kz')
-    return v === 'ru' || v === 'kz' || v === 'en' ? v : 'kz'
-  })
   const [raw, setRaw] = useState<CartLine[]>(() =>
     storage.get<CartLine[]>(CART_KEY, []).filter((l) => DISHES.some((d) => d.id === l.dishId)),
   )
@@ -66,10 +59,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => storage.set(CART_KEY, raw), [raw])
-  useEffect(() => {
-    storage.set(LANG_KEY, lang)
-    document.documentElement.lang = lang === 'kz' ? 'kk' : lang
-  }, [lang])
 
   const add = useCallback((dishId: string, qty = 1, extras: string[] = []) => {
     const key = lineKey(dishId, extras)
@@ -94,9 +83,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...l, dish, unitPrice, sum: unitPrice * l.qty }
     })
     return {
-      lang,
-      setLang: setLangState,
-      t: (k) => translate(lang, k),
+      t: (k) => translate(k),
       table,
       lines,
       count: lines.reduce((s, l) => s + l.qty, 0),
@@ -105,7 +92,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       qtyOf: (id) => lines.filter((l) => l.dishId === id).reduce((s, l) => s + l.qty, 0),
       openDish, setOpenDish, cartOpen, setCartOpen, searchOpen, setSearchOpen,
     }
-  }, [lang, raw, table, add, setQty, remove, clear, openDish, cartOpen, searchOpen])
+  }, [raw, table, add, setQty, remove, clear, openDish, cartOpen, searchOpen])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

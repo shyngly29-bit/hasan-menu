@@ -5,9 +5,10 @@ import { useStore } from '../lib/store'
 import { flyToCart } from '../lib/flyToCart'
 import { asset, formatPrice } from '../lib/utils'
 import QtyStepper from './QtyStepper'
+import { bi } from '../lib/i18n'
 
 export default function ProductCard({ dish }: { dish: Dish }) {
-  const { lang, t, add, qtyOf, lines, setQty, setOpenDish } = useStore()
+  const { t, add, qtyOf, lines, setQty, setOpenDish } = useStore()
   const imgRef = useRef<HTMLImageElement>(null)
   const qty = qtyOf(dish.id)
 
@@ -28,7 +29,7 @@ export default function ProductCard({ dish }: { dish: Dish }) {
         type="button"
         onClick={() => setOpenDish(dish)}
         className="absolute inset-0 z-0 rounded-[22px]"
-        aria-label={dish.name[lang]}
+        aria-label={bi(dish.name)}
       />
       <div className="relative size-[92px] shrink-0 overflow-hidden rounded-2xl bg-cream min-[400px]:size-[104px]">
         <img
@@ -48,12 +49,12 @@ export default function ProductCard({ dish }: { dish: Dish }) {
         )}
       </div>
       <div className="pointer-events-none relative z-10 flex min-w-0 flex-1 flex-col py-1">
-        <h3 className="text-[15px] leading-tight font-extrabold text-ink min-[400px]:text-base">{dish.name[lang]}</h3>
+        <h3 className="text-[15px] leading-tight font-extrabold text-ink min-[400px]:text-base">{bi(dish.name)}</h3>
         {dish.description && (
-          <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted">{dish.description[lang]}</p>
+          <p className="mt-1 line-clamp-4 text-xs leading-snug text-muted">{bi(dish.description)}</p>
         )}
-        {dish.portion && <p className="mt-1 text-xs font-semibold text-muted">{dish.portion[lang]}</p>}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
+        {dish.portion && <p className="mt-1 text-xs font-semibold text-muted">{bi(dish.portion)}</p>}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1.5 pt-2">
           <span className="text-lg font-black whitespace-nowrap text-brand tabular-nums">{formatPrice(dish.price)}</span>
           <div className="pointer-events-auto">
             {qty > 0 ? (
@@ -62,7 +63,7 @@ export default function ProductCard({ dish }: { dish: Dish }) {
               <button
                 type="button"
                 onClick={plus}
-                aria-label={`${t('add')}: ${dish.name[lang]}`}
+                aria-label={`${t('add')}: ${bi(dish.name)}`}
                 className="grid size-11 place-items-center rounded-full bg-brand text-white shadow-[0_8px_18px_-8px_rgb(214_31_38/0.9)] transition active:scale-90 hover:bg-brand-dark"
               >
                 <Plus className="size-5" strokeWidth={3} />

@@ -43,4 +43,6 @@ const dict = {
 } satisfies Record<string, Record<Lang, string>>
 
 export type TKey = keyof typeof dict
-export const translate = (lang: Lang, key: TKey) => dict[key][lang]
+/** Двуязычная строка «казахский / русский»; если совпадают — одна */
+export const bi = (x?: { kz: string; ru: string }) => (!x ? '' : x.kz === x.ru ? x.kz : `${x.kz} / ${x.ru}`)
+export const translate = (key: TKey) => bi(dict[key])

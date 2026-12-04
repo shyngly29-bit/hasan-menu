@@ -8,10 +8,11 @@ import Sheet from './ui/Sheet'
 import { Button } from './ui/button'
 import QtyStepper from './QtyStepper'
 import OrderSummary, { buildOrderText } from './OrderSummary'
+import { bi } from '../lib/i18n'
 
 export default function Cart() {
   const store = useStore()
-  const { cartOpen, setCartOpen, lines, total, t, lang, setQty, remove, clear, table } = store
+  const { cartOpen, setCartOpen, lines, total, t, setQty, remove, clear, table } = store
   const [summary, setSummary] = useState(false)
   const close = () => setCartOpen(false)
 
@@ -21,10 +22,16 @@ export default function Cart() {
   return (
     <>
       <Sheet open={cartOpen} onClose={close} label={t('cart')}>
-        <div className="flex items-center gap-2 px-4 pt-8 pb-3 min-[380px]:px-5">
-          <h2 className="text-[22px] font-black tracking-tight">{t('cart')}</h2>
-          {table && <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">{t('table')} {table}</span>}
-          <div className="ml-auto flex items-center gap-1">
+        <div className="flex items-start gap-2 px-4 pt-8 pb-3 min-[380px]:px-5">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-xl leading-tight font-black tracking-tight min-[380px]:text-[22px]">{t('cart')}</h2>
+            {table && (
+              <span className="mt-1.5 inline-block rounded-full bg-gold px-2.5 py-1 text-xs font-extrabold whitespace-nowrap">
+                {t('table')}: {table}
+              </span>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
             {lines.length > 0 && (
               <Button variant="ghost" size="sm" onClick={clear} className="px-2.5 text-muted" aria-label={t('clear')}>
                 <Trash2 className="size-4" /> <span className="hidden min-[400px]:inline">{t('clear')}</span>
@@ -52,10 +59,10 @@ export default function Cart() {
                   <img src={asset(l.dish.image)} alt="" loading="lazy" className="size-[72px] shrink-0 rounded-2xl object-cover" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start gap-1">
-                      <p className="min-w-0 flex-1 font-extrabold leading-tight">{l.dish.name[lang]}</p>
+                      <p className="min-w-0 flex-1 font-extrabold leading-tight">{bi(l.dish.name)}</p>
                       <button
                         onClick={() => remove(l.key)}
-                        aria-label={`${t('remove')}: ${l.dish.name[lang]}`}
+                        aria-label={`${t('remove')}: ${bi(l.dish.name)}`}
                         className="-mr-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full text-muted hover:text-brand"
                       >
                         <Trash2 className="size-4" />
@@ -63,7 +70,7 @@ export default function Cart() {
                     </div>
                     {l.extras.length > 0 && (
                       <p className="text-xs font-semibold text-brand">
-                        + {l.extras.map((e) => EXTRAS[e]?.name[lang]).join(', ')}
+                        + {l.extras.map((e) => bi(EXTRAS[e]?.name)).join(', ')}
                       </p>
                     )}
                     <p className="text-xs text-muted tabular-nums">
@@ -92,12 +99,12 @@ export default function Cart() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-6 font-bold text-white shadow-[0_10px_24px_-10px_rgb(31_168_85/0.9)] transition active:scale-[0.96] hover:bg-[#178a45]"
+                  className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-5 py-2 text-center text-[15px] leading-tight font-bold text-white shadow-[0_10px_24px_-10px_rgb(31_168_85/0.9)] transition active:scale-[0.96] hover:bg-[#178a45]"
                 >
                   <MessageCircle className="size-5" /> {t('sendWa')}
                 </a>
               )}
-              <Button size="lg" variant="dark" onClick={() => setSummary(true)}>
+              <Button size="lg" variant="dark" onClick={() => setSummary(true)} className="h-auto min-h-14 py-2 text-[15px] leading-tight whitespace-normal">
                 <ReceiptText className="size-5" /> {t('showCashier')}
               </Button>
               {CONFIG.whatsapp && <p className="text-center text-xs text-muted">{t('waNote')}</p>}
