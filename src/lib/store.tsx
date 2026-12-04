@@ -54,8 +54,8 @@ function readTable(): string | null {
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
-    const v = storage.get<Lang>(LANG_KEY, 'ru')
-    return v === 'ru' || v === 'kz' || v === 'en' ? v : 'ru'
+    const v = storage.get<Lang>(LANG_KEY, 'kz')
+    return v === 'ru' || v === 'kz' || v === 'en' ? v : 'kz'
   })
   const [raw, setRaw] = useState<CartLine[]>(() =>
     storage.get<CartLine[]>(CART_KEY, []).filter((l) => DISHES.some((d) => d.id === l.dishId)),
