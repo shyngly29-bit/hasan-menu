@@ -31,14 +31,14 @@ const dict = {
   close: { ru: 'Закрыть', kz: 'Жабу', en: 'Close' },
   prev: { ru: 'Предыдущее', kz: 'Алдыңғы', en: 'Previous' },
   next: { ru: 'Следующее', kz: 'Келесі', en: 'Next' },
-  pcs: { ru: 'шт', kz: 'дана', en: 'pcs' },
+  pcs: { ru: 'шт', kz: 'шт', en: 'pcs' },
   remove: { ru: 'Удалить', kz: 'Жою', en: 'Remove' },
   waNote: {
     ru: 'Заказ откроется в WhatsApp — нажмите «Отправить» там.',
     kz: 'Тапсырыс WhatsApp-та ашылады — сол жерде «Жіберу» басыңыз.',
     en: 'The order opens in WhatsApp — tap “Send” there.',
   },
-  hello: { ru: 'Здравствуйте! Заказ:', kz: 'Сәлеметсіз бе! Тапсырыс:', en: 'Hello! My order:' },
+  hello: { ru: 'Здравствуйте!', kz: 'Сәлеметсіз бе!', en: 'Hello!' },
   with: { ru: 'с', kz: 'мен', en: 'with' },
 } satisfies Record<string, Record<Lang, string>>
 

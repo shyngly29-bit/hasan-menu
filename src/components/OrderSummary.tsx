@@ -19,6 +19,7 @@ export function buildOrderText({ lines, total, table, lang, t }: S) {
   return [
     `*${CONFIG.name}*`,
     t('hello'),
+    '*Тапсырыс/Заказ:*',
     table ? `*${t('table')}: ${table}*` : '',
     '',
     ...rows,

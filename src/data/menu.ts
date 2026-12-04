@@ -125,10 +125,10 @@ export const DISHES: Dish[] = [
   roll('roll-burger', ['Roll Burger', 'Roll Burger', 'Roll Burger'], 3190),
 
   // ЧИКЕН
-  { id: 'chicken-7', category: 'chicken', name: l(['Чикен 7 шт', 'Чикен 7 дана', 'Chicken 7 pcs']),
-    portion: l(['7 шт', '7 дана', '7 pcs']), price: 1800, image: img('d-chicken-7') },
-  { id: 'chicken-14', category: 'chicken', name: l(['Чикен 14 шт', 'Чикен 14 дана', 'Chicken 14 pcs']),
-    portion: l(['14 шт', '14 дана', '14 pcs']), price: 3200, image: img('d-chicken-14') },
+  { id: 'chicken-7', category: 'chicken', name: l(['Чикен 7 шт', 'Чикен 7 шт', 'Chicken 7 pcs']),
+    portion: l(['7 шт', '7 шт', '7 pcs']), price: 1800, image: img('d-chicken-7') },
+  { id: 'chicken-14', category: 'chicken', name: l(['Чикен 14 шт', 'Чикен 14 шт', 'Chicken 14 pcs']),
+    portion: l(['14 шт', '14 шт', '14 pcs']), price: 3200, image: img('d-chicken-14') },
 ]
 
 /** Блюда для орбитальной карусели на главном экране */
