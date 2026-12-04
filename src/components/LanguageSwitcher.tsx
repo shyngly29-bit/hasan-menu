@@ -5,6 +5,7 @@ import type { Lang } from '../data/menu'
 const LANGS: { id: Lang; label: string }[] = [
   { id: 'kz', label: 'KZ' },
   { id: 'ru', label: 'RU' },
+  { id: 'en', label: 'EN' },
 ]
 
 export default function LanguageSwitcher() {
@@ -18,7 +19,7 @@ export default function LanguageSwitcher() {
           aria-checked={lang === l.id}
           onClick={() => setLang(l.id)}
           className={cn(
-            'min-w-11 rounded-full px-2.5 text-xs font-extrabold tracking-wide transition-colors',
+            'min-w-9 rounded-full px-1.5 text-xs min-[380px]:min-w-10 min-[380px]:px-2 font-extrabold tracking-wide transition-colors',
             lang === l.id ? 'bg-gold text-ink' : 'text-white/75 hover:text-white',
           )}
         >

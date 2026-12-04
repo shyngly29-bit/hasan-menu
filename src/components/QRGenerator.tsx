@@ -137,7 +137,7 @@ export default function QRGenerator() {
             <img src={c.png} alt={`QR ${c.table ? 'столик ' + c.table : 'меню'}`} className="my-2 aspect-square w-full max-w-[220px]" />
             <figcaption>
               <p className="text-lg leading-tight font-black">{c.table ? `Столик ${c.table}` : 'Меню'}</p>
-              <p className="text-xs font-semibold text-muted">Сканируйте — меню · Мәзір</p>
+              <p className="text-xs font-semibold text-muted">Меню · Мәзір · Menu</p>
             </figcaption>
             <div className="no-print mt-3 flex flex-wrap justify-center gap-1.5">
               <Button size="sm" variant="outline" onClick={() => download(c.png, `qr-table-${c.table ?? 'menu'}.png`)}>

@@ -30,7 +30,7 @@ export default function SearchOverlay() {
     if (!n) return []
     return DISHES.filter((d) => {
       const c = categoryById(d.category)
-      const hay = [d.name.ru, d.name.kz, d.description?.ru, d.description?.kz, c.name.ru, c.name.kz].filter(Boolean).join(' ')
+      const hay = [d.name.ru, d.name.kz, d.name.en, d.description?.ru, d.description?.kz, d.description?.en, c.name.ru, c.name.kz, c.name.en].filter(Boolean).join(' ')
       return norm(hay).includes(n)
     })
   }, [q])

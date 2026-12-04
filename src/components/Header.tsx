@@ -10,7 +10,7 @@ export default function Header() {
     <header className="pt-safe bg-night text-white">
       <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
         <h1 className="mr-auto">
-          <img src={asset('img/logo.webp')} alt="Hasan Family Cafe" width={535} height={165} className="h-11 w-auto sm:h-12" />
+          <img src={asset('img/logo.webp')} alt="Hasan Family Cafe" width={535} height={165} className="h-9 w-auto min-[380px]:h-11 sm:h-12" />
         </h1>
         {table && (
           <span className="hidden rounded-full bg-white/10 px-3 py-2 text-xs font-bold text-gold min-[380px]:inline">

@@ -53,7 +53,10 @@ function readTable(): string | null {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => storage.get<Lang>(LANG_KEY, 'ru'))
+  const [lang, setLangState] = useState<Lang>(() => {
+    const v = storage.get<Lang>(LANG_KEY, 'ru')
+    return v === 'ru' || v === 'kz' || v === 'en' ? v : 'ru'
+  })
   const [raw, setRaw] = useState<CartLine[]>(() =>
     storage.get<CartLine[]>(CART_KEY, []).filter((l) => DISHES.some((d) => d.id === l.dishId)),
   )
@@ -65,7 +68,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => storage.set(CART_KEY, raw), [raw])
   useEffect(() => {
     storage.set(LANG_KEY, lang)
-    document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru'
+    document.documentElement.lang = lang === 'kz' ? 'kk' : lang
   }, [lang])
 
   const add = useCallback((dishId: string, qty = 1, extras: string[] = []) => {
